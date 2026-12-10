@@ -19,8 +19,6 @@ The project is our company brain, an internal tool I have been the main contribu
 
 CodeScene arrived after the quality was already there. Everything below is what produced the number.
 
----
-
 ## One list that runs everywhere
 
 The first thing that prevents drift between local and CI is having a single canonical list of checks. If your CI can run something your laptop does not, or the other way around, you will get surprises.
@@ -34,8 +32,6 @@ I keep a `quality.ts` script that owns the full list and exposes named modes. Lo
 - **full**: every check, build, coverage, golden suites, canaries
 
 The `affected` mode is the practical one. It maps changed paths to checks. Touch a migration file and Squawk runs. Touch a source file and related unit tests run alongside Biome. Touch a tsconfig and a full typecheck runs. Everything else is skipped. This keeps the fast path under a minute without letting anything slip through.
-
----
 
 ## TypeScript: every strict flag, no exceptions
 
@@ -63,8 +59,6 @@ I turn on every strict flag. Not "most of them." All of them.
 
 If it compiles, the types hold.
 
----
-
 ## Linting: two tools, two jobs
 
 ### Biome
@@ -85,8 +79,6 @@ The `typescript` plugin adds `switch-exhaustiveness-check` (a union with no `def
 
 The two linters cover different ground on purpose. Running both costs a few seconds. Skipping one leaves a blind spot.
 
----
-
 ## Architecture as code
 
 Forbidden-import rules enforce the architecture as code. No circular imports. No library code importing UI. No server functions importing components. No production code depending on a devDependency. No imports of retired libraries.
@@ -95,23 +87,17 @@ Known violations sit in a baseline file. Every new violation fails. Existing one
 
 The import graph also drives scoping. Test suites for invoicing and accounting follow the import graph of their entry points, so they only re-run when something they actually depend on has changed.
 
----
-
 ## Dead code
 
 knip finds unused files, exports, dependencies, re-exports, type-only imports, enum members, and duplicate exports. `includeEntryExports: true` means nothing gets a free pass for being in an entry file. If it is not used, it fails.
 
 I also run a second pass for code that only tests reach. knip counts test files as users, so production-unreachable exports are invisible to the default run. That is a separate ratcheted baseline.
 
----
-
 ## Duplication
 
 jscpd runs over TypeScript, Vue, and CSS. Any clone above 50 tokens or 5 lines fails. The threshold is zero. Clone counts are ratcheted per file pair and can only shrink.
 
 There is a canary test that proves oversized files are not silently skipped. That one exists because I discovered the hard way that large files can fall below jscpd's radar.
-
----
 
 ## Security checks
 
@@ -120,8 +106,6 @@ There is a canary test that proves oversized files are not silently skipped. Tha
 **actionlint** checks GitHub Actions syntax, expressions, and shell steps. **zizmor** runs `--offline --persona=pedantic` and catches template injection, credentials exposed in the checkout, excessive permissions, unpinned actions, missing concurrency groups. CI also runs zizmor's online audits. Both binaries are fetched and checksum-verified.
 
 A workflow check enforces that every `uses:` is pinned to a commit SHA with a version comment. Floating tags are not allowed.
-
----
 
 ## Custom pattern rules
 
@@ -145,8 +129,6 @@ Each rule is a per-file ratchet. Examples:
 These accumulate over time. Each one was added after a real incident or a close call.
 
 There is also a bespoke rule engine for structural constraints: package scripts must be `bun`, `node`, or a local binary (no inline shell operators), every env var the code reads must be declared in a central manifest, every lint suppression must have a written reason, `@ts-ignore` and `@ts-nocheck` are banned.
-
----
 
 ## Tests
 
@@ -185,8 +167,6 @@ Each mutation changes one line in a gate or refusal. A named test must go red. I
 
 Every pipeline agent runs as it would in production, checked deterministically and by a judge model. Every Claude skill is evaluated with and without it. A check prevents an AI-related change from shipping without a corresponding eval. Results go to a dashboard and run weekly.
 
----
-
 ## The ratchet system
 
 This is the thing that ties everything else together.
@@ -196,8 +176,6 @@ A `quality-baseline.json` records per file: lint suppression counts, untested pu
 A new entry in the baseline fails lint until `--update-baseline` records it. A removed entry fails lint until the removal is recorded. This means every quality change is visible in review. Regressions cannot sneak past, and improvements are locked in permanently.
 
 The same principle applies to architecture violations, duplicate counts, known rule hits, pattern rule counts, and bundle size.
-
----
 
 ## The checks that guard the checks
 
@@ -215,8 +193,6 @@ Each canary seeds a real mistake into a throwaway worktree and verifies the chec
 
 A large or critical change gets reviewed by Claude Opus in a headless session with read-only tools and none of the author's context. Findings follow a schema: file, line, summary, failure, fix. A landing gate refuses `gh pr create` or merge until both the review and the full affected check have passed.
 
----
-
 ## Agent guardrails
 
 This is the part that makes AI-assisted development workable in practice.
@@ -229,8 +205,6 @@ There are also hooks that load the governing `CLAUDE.md` before a new file is wr
 
 The quality gate runs whether a human or a model wrote the code. The linter does not know the difference and does not care.
 
----
-
 ## Scheduled sweeps
 
 | When     | What                                                                                                                     |
@@ -241,8 +215,6 @@ The quality gate runs whether a human or a model wrote the code. The linter does
 | Weekly   | Dependency audit, fails on high or critical advisories in production dependencies.                                       |
 | Daily    | Archive mirror and a restore drill that verifies every hash.                                                             |
 | Manual   | AI evals and the end-to-end AI benchmark, budget check first.                                                            |
-
----
 
 ## What is next
 
