@@ -35,7 +35,7 @@ The `affected` mode is the practical one. It maps changed paths to checks. Touch
 
 ## TypeScript: every strict flag, no exceptions
 
-TypeScript 7 runs `tsc --noEmit` over every `.ts` file. For Vue projects, `vue-tsc` runs alongside it.
+TypeScript 7 runs `tsc --noEmit` over every `.ts` file.
 
 I turn on every strict flag. Not "most of them." All of them.
 
@@ -95,7 +95,7 @@ I also run a second pass for code that only tests reach. knip counts test files 
 
 ## Duplication
 
-jscpd runs over TypeScript, Vue, and CSS. Any clone above 50 tokens or 5 lines fails. The threshold is zero. Clone counts are ratcheted per file pair and can only shrink.
+jscpd runs over TypeScript and CSS. Any clone above 50 tokens or 5 lines fails. The threshold is zero. Clone counts are ratcheted per file pair and can only shrink.
 
 There is a canary test that proves oversized files are not silently skipped. That one exists because I discovered the hard way that large files can fall below jscpd's radar.
 
@@ -119,7 +119,7 @@ Each rule is a per-file ratchet. Examples:
 | `utc-calendar-day`               | `toISOString().slice(0,10)` where a timezone-aware date is needed            |
 | `env-literal-fallback`           | `process.env.X ?? "default"` patterns that bypass the env manifest           |
 | `rate-limit-rpc-outside-limiter` | Rate limit RPC calls that skip the shared `withRateLimit` wrapper            |
-| `select-all-columns-in-hook`     | `select("*")` on large tables in data-fetching hooks                         |
+| `select-all-columns`             | `select("*")` on large tables in data-fetching code                          |
 | `await-in-route-loader`          | Blocking `await` in route loaders                                            |
 | `fixed-ports`                    | Hard-coded port numbers in test servers                                      |
 | `git-z`                          | `git` calls listing file names without `-z`, which breaks on non-ASCII paths |
