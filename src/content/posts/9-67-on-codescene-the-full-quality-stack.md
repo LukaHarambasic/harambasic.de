@@ -1,12 +1,12 @@
 ---
-title: "9.67 on CodeScene: The Full Quality Stack"
-description: "I bet 3.4 out of 10. It scored 9.67. A full inventory of every static check, linter, test guard, ratchet, and agent hook that made it happen."
+title: '9.67 on CodeScene: The Full Quality Stack'
+description: 'I bet 3.4 out of 10. It scored 9.67. A full inventory of every static check, linter, test guard, ratchet, and agent hook that made it happen.'
 image: TODO
 published: 2026-12-10
 updated: 2026-12-10
 tags:
   - Development
-tldr: "TypeScript 7 with every strict flag, Biome + type-aware linting, dead code detection, duplicate detection, secret scanning, CI workflow auditing, custom pattern rules, per-file quality ratchets, mutation tests, and agent guardrails that run on every file an AI edits. CodeScene arrived after all of it was already there."
+tldr: 'TypeScript 7 with every strict flag, Biome + type-aware linting, dead code detection, duplicate detection, secret scanning, CI workflow auditing, custom pattern rules, per-file quality ratchets, mutation tests, and agent guardrails that run on every file an AI edits. CodeScene arrived after all of it was already there.'
 ---
 
 ## The bet
@@ -43,21 +43,21 @@ TypeScript 7 runs `tsc --noEmit` over every `.ts` file. For Vue projects, `vue-t
 
 I turn on every strict flag. Not "most of them." All of them.
 
-| Flag | What it forces |
-|---|---|
-| `strict` | The whole strict family. |
-| `noUncheckedIndexedAccess` | `arr[i]` and `obj[key]` may be undefined. |
-| `exactOptionalPropertyTypes` | `x?: T` does not accept an explicit undefined. |
-| `noPropertyAccessFromIndexSignature` | Index-signature keys must use bracket notation. |
-| `noImplicitOverride` | `override` is required. |
-| `noImplicitReturns` | Every code path returns. |
-| `noFallthroughCasesInSwitch` | No silent fallthrough. |
-| `noUnusedLocals`, `noUnusedParameters` | No dead variables or parameters. |
-| `allowUnreachableCode: false` | Unreachable code is an error. |
-| `noUncheckedSideEffectImports` | Side-effect imports must resolve. |
-| `erasableSyntaxOnly` | No enums, parameter properties, or namespaces. |
-| `isolatedDeclarations` | Every export states its type. |
-| `verbatimModuleSyntax` | Imports are not rewritten at emit. |
+| Flag                                   | What it forces                                  |
+| -------------------------------------- | ----------------------------------------------- |
+| `strict`                               | The whole strict family.                        |
+| `noUncheckedIndexedAccess`             | `arr[i]` and `obj[key]` may be undefined.       |
+| `exactOptionalPropertyTypes`           | `x?: T` does not accept an explicit undefined.  |
+| `noPropertyAccessFromIndexSignature`   | Index-signature keys must use bracket notation. |
+| `noImplicitOverride`                   | `override` is required.                         |
+| `noImplicitReturns`                    | Every code path returns.                        |
+| `noFallthroughCasesInSwitch`           | No silent fallthrough.                          |
+| `noUnusedLocals`, `noUnusedParameters` | No dead variables or parameters.                |
+| `allowUnreachableCode: false`          | Unreachable code is an error.                   |
+| `noUncheckedSideEffectImports`         | Side-effect imports must resolve.               |
+| `erasableSyntaxOnly`                   | No enums, parameter properties, or namespaces.  |
+| `isolatedDeclarations`                 | Every export states its type.                   |
+| `verbatimModuleSyntax`                 | Imports are not rewritten at emit.              |
 
 `noUncheckedIndexedAccess` is probably the one that catches the most real bugs. You cannot write `arr[i].name` without handling the case where `arr[i]` is undefined. It is annoying at first, then it becomes second nature.
 
@@ -129,18 +129,18 @@ This is where project-specific discipline lives. Standard linters do not know yo
 
 Each rule is a per-file ratchet. Examples:
 
-| Rule | Catches |
-|---|---|
-| `money-rounding` | Direct `Math.round(x*100)/100` instead of a shared `roundMoney` helper |
-| `utc-calendar-day` | `toISOString().slice(0,10)` where a timezone-aware date is needed |
-| `env-literal-fallback` | `process.env.X ?? "default"` patterns that bypass the env manifest |
-| `rate-limit-rpc-outside-limiter` | Rate limit RPC calls that skip the shared `withRateLimit` wrapper |
-| `select-all-columns-in-hook` | `select("*")` on large tables in data-fetching hooks |
-| `await-in-route-loader` | Blocking `await` in route loaders |
-| `fixed-ports` | Hard-coded port numbers in test servers |
-| `git-z` | `git` calls listing file names without `-z`, which breaks on non-ASCII paths |
-| `skipped-tests` | `xit`, `xtest`, `xdescribe` in test files |
-| `no-dashes` | Em or en dashes in code, workflows, JSON, or Markdown |
+| Rule                             | Catches                                                                      |
+| -------------------------------- | ---------------------------------------------------------------------------- |
+| `money-rounding`                 | Direct `Math.round(x*100)/100` instead of a shared `roundMoney` helper       |
+| `utc-calendar-day`               | `toISOString().slice(0,10)` where a timezone-aware date is needed            |
+| `env-literal-fallback`           | `process.env.X ?? "default"` patterns that bypass the env manifest           |
+| `rate-limit-rpc-outside-limiter` | Rate limit RPC calls that skip the shared `withRateLimit` wrapper            |
+| `select-all-columns-in-hook`     | `select("*")` on large tables in data-fetching hooks                         |
+| `await-in-route-loader`          | Blocking `await` in route loaders                                            |
+| `fixed-ports`                    | Hard-coded port numbers in test servers                                      |
+| `git-z`                          | `git` calls listing file names without `-z`, which breaks on non-ASCII paths |
+| `skipped-tests`                  | `xit`, `xtest`, `xdescribe` in test files                                    |
+| `no-dashes`                      | Em or en dashes in code, workflows, JSON, or Markdown                        |
 
 These accumulate over time. Each one was added after a real incident or a close call.
 
@@ -233,14 +233,14 @@ The quality gate runs whether a human or a model wrote the code. The linter does
 
 ## Scheduled sweeps
 
-| When | What |
-|---|---|
-| Every PR | Type check and repo rules required. Full static and unit tests on dispatch. |
-| Weekly | Full suite on main: every static check, full unit coverage, database, golden documents, e2e, canaries. Slack on failure. |
-| Weekly | Performance benchmark against a production build, compared with a baseline. Slack on regression. |
-| Weekly | Dependency audit, fails on high or critical advisories in production dependencies. |
-| Daily | Archive mirror and a restore drill that verifies every hash. |
-| Manual | AI evals and the end-to-end AI benchmark, budget check first. |
+| When     | What                                                                                                                     |
+| -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Every PR | Type check and repo rules required. Full static and unit tests on dispatch.                                              |
+| Weekly   | Full suite on main: every static check, full unit coverage, database, golden documents, e2e, canaries. Slack on failure. |
+| Weekly   | Performance benchmark against a production build, compared with a baseline. Slack on regression.                         |
+| Weekly   | Dependency audit, fails on high or critical advisories in production dependencies.                                       |
+| Daily    | Archive mirror and a restore drill that verifies every hash.                                                             |
+| Manual   | AI evals and the end-to-end AI benchmark, budget check first.                                                            |
 
 ---
 
