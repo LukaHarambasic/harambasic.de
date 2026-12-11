@@ -1,19 +1,19 @@
 ---
-title: '9.67 on CodeScene: The Full Quality Stack'
-description: 'I guessed 3.4 out of 10. It scored 9.67. Every static check, linter, test guard, ratchet, and agent hook behind that number, in one list.'
+title: 'The Full Quality Stack Against AI Slop'
+description: 'Every static check, linter, test guard, ratchet, and agent hook I put into a TypeScript repo to keep AI slop out, merged from two projects into one list.'
 image: TODO
 published: 2026-12-10
 updated: 2026-12-10
 tags:
   - Development
-tldr: 'I guessed 3.4 out of 10 on CodeScene. It came back at 9.67. This is the full list of checks behind it, merged from two TypeScript projects into one setup: strict TypeScript, Biome plus type-aware linting, architecture rules, dead code and duplication detection, secret and CI scanning, custom pattern rules, per-file ratchets, test guards, and agent guardrails. A short overview for humans, the rest is a reference for your agents.'
+tldr: 'I put a lot of static checks into every repo to keep AI slop out. When one was finally measured, it scored 9.67 out of 10 where I had guessed 3.4. This is the full list, merged from two TypeScript projects into one setup: strict TypeScript, Biome plus type-aware linting, architecture rules, dead code and duplication detection, secret and CI scanning, custom pattern rules, per-file ratchets, test guards, and agent guardrails. A short overview for humans, the rest is a reference for your agents.'
 ---
 
-We ran [CodeScene](https://codescene.com) on one of our internal projects for the first time. Before the results came in, I told a colleague I guessed it would land somewhere around 3.4 out of 10.
+When I built our company brain, an internal tool, I tried to put in a lot of static checks from day one, and a wide variety of them, mainly to keep the amount of AI slop down. I have been doing the same in other projects. But I had never actually measured any of it.
 
-It came back at 9.67.
+Then we ran [CodeScene](https://codescene.com), a code health tool, on it for the first time. Before the results came in, I told a colleague I guessed it would land somewhere around 3.4 out of 10.
 
-The project is our company brain, an internal tool I built. From day one I tried to put in a lot of static checks, and a wide variety of them, mainly to keep the amount of AI slop down. I have been doing the same in other projects. But I had never actually measured any of it. So I was kind of fascinated to see that it really paid off.
+It came back at 9.67. I was kind of fascinated to see that it really paid off.
 
 That made me pull everything from this project and from another personal one together into one cohesive list. The two grew separately, so neither runs every piece yet. Where they made different choices, the list below takes the stricter one.
 
@@ -588,18 +588,7 @@ A `PostToolUse` hook runs Biome and oxlint on every file the agent edits. Findin
 
 > The work is not checked yet. Opening or merging the pull request is the last step. Run `bun run check:affected` in the foreground with a ten minute timeout, fix what it reports, commit, and try again.
 
-`gh pr create` is also held until the PR body lists every surface the change could touch (process, tests, static checks, UI, CLI, docs, and so on). And `gh pr ready` and `gh pr merge` are held until CodeScene's check on the head commit is green.
-
-### CodeScene at 10
-
-That last gate is the one the title is about: new and changed code merges only at code health 10. The agent works through the CodeScene MCP server in a loop:
-
-1. After each edit, review the file and fix it until it scores 10.
-2. Before each commit, run the pre-commit safeguard.
-3. Before opening a PR, check the whole change set against `main`.
-4. After the push, read CodeScene's inline comments, fix, push again, until the check is green.
-
-It never suppresses a finding, and never trades a lint finding for a CodeScene one.
+`gh pr create` is also held until the PR body lists every surface the change could touch (process, tests, static checks, UI, CLI, docs, and so on). And `gh pr ready` and `gh pr merge` are held until the code health check on the head commit is green. New and changed code merges only at code health 10: the agent checks each edited file through the tool's MCP server, and after a push works through the inline comments until the check passes. It never suppresses a finding, and never trades a lint finding for a code health one.
 
 ### Fresh review
 
@@ -632,6 +621,4 @@ The quality gate runs whether a human or a model wrote the code. The linter does
 
 ## What is next
 
-9.67 out of 10. The goal is 10.
-
-New and changed code already merges only at code health 10, and an existing file the agent touches must not get worse. So every change moves the score one way: up.
+The list keeps growing. Most of the custom rules exist because something went wrong once, by a person or an agent, and each new one ships with a canary that proves it catches that mistake. The next repo I set up starts with all of it on day one.
