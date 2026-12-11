@@ -71,6 +71,10 @@
 	--layout-xl: 64rem;
 	--layout-l: 48rem;
 	--layout-m: 36rem;
+
+	/* Long-form reading measure: about 75 characters per line at the 20px body size,
+	   inside the 45-80 range (WCAG 1.4.8 caps lines at 80). */
+	--layout-reading: 42rem;
 }
 
 /* Canonical breakpoints (literal values - custom properties cannot be used in @media):

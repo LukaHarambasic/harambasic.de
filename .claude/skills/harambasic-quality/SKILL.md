@@ -50,6 +50,9 @@ entry-list` (a container query can never match the container element itself,
 
 - `.golden-ratio` (base.css): the centered 61.8% reading column. Any centered
   narrow section uses this class, never a copied width rule.
+- `.reading-width` (base.css): the long-form column for detail pages (posts,
+  experience), `min(100%, var(--layout-reading))` with `--layout-reading: 42rem`
+  (about 75 characters per line). Long-form prose uses this, not `.golden-ratio`.
 - Decorative bar: the short rule under eyebrows/headings is a local `::after`
   built ONLY from the `--deco-bar-*` tokens (width/height/radius/color).
   On inverted/honey surfaces override `--deco-bar-color` on the section, not
