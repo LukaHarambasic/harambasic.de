@@ -1,5 +1,5 @@
 ---
-title: 'The Full Quality Stack Against AI Slop'
+title: My quality stack against AI slop
 description: 'Every static check, linter, test guard, ratchet, and agent hook I put into a TypeScript repo to keep AI slop out, merged from two projects into one list.'
 image: TODO
 published: 2026-12-10
