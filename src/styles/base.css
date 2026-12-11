@@ -28,7 +28,7 @@ p {
 }
 
 /* Centered narrow reading column (61.8% of the layout, golden ratio).
-   The one shared width pattern across hero, detail pages, and narrow sections. */
+   The shared width pattern for hero and narrow sections; detail pages use .reading-width. */
 .golden-ratio {
 	margin-inline: auto;
 	width: 61.8%;
@@ -36,6 +36,14 @@ p {
 	@media screen and (width <= 48rem) {
 		width: 100%;
 	}
+}
+
+/* Centered long-form reading column for detail pages (posts, experience).
+   A fixed measure instead of a percentage, so line length stays readable at
+   every viewport instead of shrinking with the 61.8% golden-ratio column. */
+.reading-width {
+	margin-inline: auto;
+	width: min(100%, var(--layout-reading));
 }
 :-moz-any-link {
 	text-decoration-thickness: var(--underline-thickness);

@@ -71,6 +71,11 @@
 	--layout-xl: 64rem;
 	--layout-l: 48rem;
 	--layout-m: 36rem;
+
+	/* Long-form reading measure: about 85 characters per line at the 20px body size.
+	   Slightly above the classic 45-80 range by choice; the generous 1.75
+	   line-height in BaseRichText keeps the return sweep easy. */
+	--layout-reading: 46rem;
 }
 
 /* Canonical breakpoints (literal values - custom properties cannot be used in @media):
