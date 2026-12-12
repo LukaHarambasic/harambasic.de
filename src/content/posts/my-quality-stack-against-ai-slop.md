@@ -9,7 +9,7 @@ tags:
 tldr: 'I put a lot of static checks into my repos to keep AI slop out. When one of them finally got measured, it scored 9.67 out of 10. I guessed 3.4. This is the full list from two TypeScript projects merged into one setup: strict TypeScript, Biome plus type-aware linting, architecture rules, dead code and duplication detection, secret and CI scanning, custom pattern rules, per-file ratchets, test guards and agent guardrails. Jump to <a href="#the-stack-at-a-glance">the overview</a> if you''re only interested in the list without the bla bla.'
 ---
 
-When I built our company brain, an internal tool, I tried to put in as many static checks as possible from day one, and a wide variety of them. The main reason: keeping the amount of AI slop down. I've been doing the same in my other projects for a while. But to be honest, I never actually measured if any of it works.
+When I built the company brain for [ChronosHub](/experience/chronoshub), an internal tool, I tried to put in as many static checks as possible from day one, and a wide variety of them. The main reason: keeping the amount of AI slop down. I've been doing the same in my other projects for a while. But to be honest, I never actually measured if any of it works.
 
 Then we ran [CodeScene](https://codescene.com), a code health tool, on it for the first time. Before the results came in, I told a colleague I'd guess it lands somewhere around 3.4 out of 10.
 
