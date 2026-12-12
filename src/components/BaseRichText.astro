@@ -135,6 +135,54 @@ const Element = element;
 				}
 			}
 		}
+
+		/* Inline code only; fenced blocks (pre.astro-code) are styled in code.css */
+		:global(:not(pre) > code) {
+			padding: 0.1em 0.35em;
+			border-radius: var(--border-radius-small);
+			background: var(--c-surface-accent);
+			font-family: var(--font-family-code);
+			font-size: 0.85em;
+		}
+		:global(table) {
+			width: 100%;
+			font-size: var(--font-m);
+			line-height: 1.5;
+			border-collapse: collapse;
+			margin-block-end: var(--l);
+		}
+		:global(th),
+		:global(td) {
+			padding: var(--xs) var(--s);
+			border-block-end: var(--border);
+			text-align: start;
+			vertical-align: top;
+
+			/* Long identifiers would overflow narrow screens; the :global(*) rule above
+			   resets inheritance, so inline code needs it too */
+			@media screen and (width <= 48rem) {
+				overflow-wrap: anywhere;
+			}
+			:global(code) {
+				@media screen and (width <= 48rem) {
+					overflow-wrap: anywhere;
+				}
+			}
+			&:first-child {
+				padding-inline-start: 0;
+				white-space: nowrap;
+				@media screen and (width <= 48rem) {
+					white-space: normal;
+				}
+			}
+			&:last-child {
+				padding-inline-end: 0;
+			}
+		}
+		:global(th) {
+			border-block-end-color: var(--c-font);
+			font-weight: 600;
+		}
 		:global(strong) {
 			font-weight: 700;
 		}
